@@ -176,3 +176,9 @@ details summary { cursor: pointer; color: var(--acento); font-size: .9rem; margi
 .grafico .zona-hover rect { fill: transparent; pointer-events: all; }
 .grafico .zona-hover:hover rect { fill: rgba(49, 89, 201, .06); }
 .grafico + table { margin-top: 1rem; }
+
+/* validación humana e historial */
+.sel-corto { width: auto; margin: 0 0 0 .35rem; padding: .35rem .5rem; }
+.sel-real { width: auto; margin: 0; padding: .3rem .4rem; font-size: .85rem; }
+.chip.origen-carga { background: #eef0f5; color: var(--suave); }
+.chip.origen-prediccion { background: rgba(49, 89, 201, .12); color: var(--acento); }
