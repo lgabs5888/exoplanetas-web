@@ -9,6 +9,7 @@
   --planeta: #d1495b;
   --ok: #2a8a57;
   --error: #c0392b;
+  --alerta: #a86f00;
   --radio: 10px;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--texto);
@@ -144,3 +145,20 @@ details summary { cursor: pointer; color: var(--acento); font-size: .9rem; margi
 .aviso.visible { opacity: 1; transform: none; }
 .aviso.error { background: var(--error); }
 .aviso.ok { background: var(--ok); }
+
+/* carga de datos y avisos */
+.aviso-fijo { background: #fff8e6; border-color: #f2d58a; color: #7a5a00; font-weight: 500; }
+.aviso-fijo a { color: var(--acento); }
+.mensaje-carga { font-size: 1rem; line-height: 1.6; }
+.txt-ok { color: var(--ok); font-weight: 600; }
+.txt-alerta { color: var(--alerta); font-weight: 600; }
+.txt-error { color: var(--error); font-weight: 600; }
+.resumen .caja-ok { background: rgba(42, 138, 87, .1); }
+.resumen .caja-ok strong { color: var(--ok); }
+.resumen .caja-alerta { background: rgba(183, 121, 0, .1); }
+.resumen .caja-alerta strong { color: var(--alerta); }
+.resumen .caja-error { background: rgba(192, 57, 43, .08); }
+.resumen .caja-error strong { color: var(--error); }
+.motivos { margin: .25rem 0 .75rem; padding-left: 1.25rem; font-size: .88rem; color: var(--error); columns: 2; }
+@media (max-width: 800px) { .motivos { columns: 1; } }
+.zona-archivo.deshabilitada { opacity: .5; cursor: not-allowed; }
