@@ -25,19 +25,49 @@
   </header>
 
   <nav class="pestanas" role="tablist">
-    <button class="pestana activa" data-vista="predecir" role="tab">Predecir</button>
-    <button class="pestana" data-vista="historial" role="tab">Historial</button>
-    <button class="pestana" data-vista="metricas" role="tab">Métricas del modelo</button>
-    <button class="pestana" data-vista="entrenamiento" role="tab">Entrenamiento</button>
+    <button class="pestana activa" data-vista="cargar" role="tab">1. Cargar datos</button>
+    <button class="pestana" data-vista="predecir" role="tab">4. Predecir</button>
   </nav>
 
   <main>
+    <!-- CARGAR DATOS -->
+    <section id="vista-cargar" class="vista activa">
+      <div id="aviso-vacia"></div>
+      <div class="tarjeta">
+        <h2>Cargar datos</h2>
+        <p class="ayuda">Sube un CSV con la columna <code>LABEL</code> (2 = con planeta, 1 = sin planeta) y <code>FLUX.1</code> a <code>FLUX.3197</code>.
+          Cada fila se valida y se compara con la base: las filas inválidas y las duplicadas no se cargan.
+          El archivo no se guarda: sus filas se registran en la base de datos.</p>
+        <label class="zona-archivo" id="zona-carga">
+          <input type="file" id="archivo-carga" accept=".csv">
+          <span><strong>Elige un archivo CSV</strong> o arrástralo aquí</span>
+          <small id="nombre-carga"></small>
+        </label>
+        <div class="acciones"><button id="btn-cargar" class="btn" disabled>Cargar</button></div>
+        <div id="estado-carga"></div>
+        <p class="ayuda">Un archivo grande (unos 175 MB) puede tardar cerca de un minuto en cargarse y validarse.</p>
+      </div>
+      <div id="resultado-carga"></div>
+      <div class="tarjeta">
+        <div class="titulo-fila">
+          <h2>Cargas anteriores</h2>
+          <button id="btn-actualizar-cargas" class="btn secundario">Actualizar</button>
+        </div>
+        <div id="tabla-cargas"></div>
+      </div>
+      <div class="tarjeta">
+        <h2>Resumen de la base de datos</h2>
+        <div id="resumen-base"></div>
+      </div>
+    </section>
+
     <!-- PREDECIR -->
-    <section id="vista-predecir" class="vista activa">
+    <section id="vista-predecir" class="vista">
+      <div id="aviso-sin-modelo"></div>
       <div class="tarjeta">
         <h2>Clasificar estrellas</h2>
-        <p class="ayuda">Sube un CSV con las columnas <code>FLUX.1</code> a <code>FLUX.3197</code> (una fila por estrella).
-          Si incluye <code>LABEL</code>, se guarda como etiqueta real para comparar.</p>
+        <p class="ayuda">Sube un CSV con las columnas <code>FLUX.1</code> a <code>FLUX.3197</code> (una fila por estrella, máximo 1000).
+          Si trae <code>LABEL</code>, se ignora: el valor real lo ingresa una persona después.</p>
         <label class="zona-archivo" id="zona-prediccion">
           <input type="file" id="archivo-prediccion" accept=".csv">
           <span><strong>Elige un archivo CSV</strong> o arrástralo aquí</span>
@@ -53,69 +83,6 @@
       </div>
       <div id="resultado-prediccion"></div>
     </section>
-
-    <!-- HISTORIAL -->
-    <section id="vista-historial" class="vista">
-      <div class="tarjeta">
-        <div class="titulo-fila">
-          <h2>Historial de predicciones</h2>
-          <div class="acciones">
-            <label class="check"><input type="checkbox" id="solo-planeta"> Solo con planeta</label>
-            <button id="btn-actualizar-historial" class="btn secundario">Actualizar</button>
-          </div>
-        </div>
-        <div id="tabla-historial"></div>
-        <div class="paginacion">
-          <button id="pag-anterior" class="btn secundario">Anterior</button>
-          <span id="pag-info"></span>
-          <button id="pag-siguiente" class="btn secundario">Siguiente</button>
-        </div>
-      </div>
-      <div id="detalle-historial"></div>
-    </section>
-
-    <!-- MÉTRICAS -->
-    <section id="vista-metricas" class="vista">
-      <div id="contenido-metricas"></div>
-      <div class="tarjeta">
-        <div class="titulo-fila">
-          <h2>Versiones del modelo</h2>
-          <button id="btn-actualizar-versiones" class="btn secundario">Actualizar</button>
-        </div>
-        <div id="tabla-versiones"></div>
-      </div>
-    </section>
-
-    <!-- ENTRENAMIENTO -->
-    <section id="vista-entrenamiento" class="vista">
-      <div class="dos-columnas">
-        <div class="tarjeta">
-          <h2>1. Enviar archivo de entrenamiento</h2>
-          <p class="ayuda">CSV con el formato de <code>exoTrain.csv</code>: columna <code>LABEL</code> (2 = con planeta, 1 = sin planeta)
-            y <code>FLUX.1</code> a <code>FLUX.3197</code>. Necesita al menos 5 estrellas con planeta.</p>
-          <label class="zona-archivo">
-            <input type="file" id="archivo-entrenamiento" accept=".csv">
-            <span><strong>Elige el archivo de entrenamiento</strong></span>
-            <small id="nombre-entrenamiento"></small>
-          </label>
-          <div class="acciones"><button id="btn-subir" class="btn" disabled>Enviar archivo</button></div>
-          <div id="msg-subida"></div>
-        </div>
-        <div class="tarjeta">
-          <h2>2. Solicitar reentrenamiento</h2>
-          <p class="ayuda">Entrena una nueva versión de XGBoost con validación cruzada de 5 pliegues. Tarda unos minutos.</p>
-          <label for="sel-archivo">Archivo</label>
-          <select id="sel-archivo"></select>
-          <label class="check"><input type="checkbox" id="chk-activar" checked> Activar la nueva versión al terminar</label>
-          <div class="acciones"><button id="btn-reentrenar" class="btn">Reentrenar modelo</button></div>
-          <div id="estado-reentrenamiento"></div>
-        </div>
-      </div>
-      <div class="tarjeta">
-        <h2>Archivos enviados</h2>
-        <div id="tabla-archivos"></div>
-      </div>
-    </section>
   </main>
 
   <div id="aviso" class="aviso" role="status"></div>
@@ -124,5 +91,8 @@
   <script src="js/api.js"></script>
   <script src="js/graficos.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/cargar.js"></script>
+  <script src="js/predecir.js"></script>
+  <script src="js/inicio.js"></script>
 </body>
 </html>
