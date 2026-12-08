@@ -162,3 +162,17 @@ details summary { cursor: pointer; color: var(--acento); font-size: .9rem; margi
 .motivos { margin: .25rem 0 .75rem; padding-left: 1.25rem; font-size: .88rem; color: var(--error); columns: 2; }
 @media (max-width: 800px) { .motivos { columns: 1; } }
 .zona-archivo.deshabilitada { opacity: .5; cursor: not-allowed; }
+
+/* entrenamiento y evolución */
+.texto-grande { font-size: 1.05rem; font-weight: 500; margin: .25rem 0 .5rem; }
+.detalle { display: block; color: var(--suave); font-size: .75rem; }
+.cambio { font-size: .75rem; color: var(--suave); }
+.cambio.sube { color: var(--ok); }
+.cambio.baja { color: var(--error); }
+.leyenda { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .85rem; color: var(--texto); margin: .25rem 0 .5rem; }
+.leyenda span { display: inline-flex; align-items: center; gap: .4rem; }
+.grafico .rejilla { stroke: #eef0f5; }
+.grafico .etiqueta-serie { font-size: 12px; fill: var(--texto); font-weight: 600; }
+.grafico .zona-hover rect { fill: transparent; pointer-events: all; }
+.grafico .zona-hover:hover rect { fill: rgba(49, 89, 201, .06); }
+.grafico + table { margin-top: 1rem; }
