@@ -12,7 +12,7 @@ async function seguirEntrenamiento(modeloId, version) {
   if (Entrenamiento.siguiendo) return;
   Entrenamiento.siguiendo = true;
   $("#btn-entrenar").disabled = true;
-  const detener = progreso("#estado-entrenamiento", `Entrenando ${version}… (tarda 1 a 2 minutos)`);
+  const detener = progreso("#estado-entrenamiento", `Entrenando ${version}… (tarda unos 5 minutos)`);
   try {
     let v;
     do {
