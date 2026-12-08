@@ -29,6 +29,8 @@
     <button class="pestana" data-vista="entrenamiento" role="tab">2. Entrenamiento</button>
     <button class="pestana" data-vista="metricas" role="tab">3. Métricas del modelo</button>
     <button class="pestana" data-vista="predecir" role="tab">4. Predecir</button>
+    <button class="pestana" data-vista="validar" role="tab">5. Validar</button>
+    <button class="pestana" data-vista="historial" role="tab">6. Historial</button>
   </nav>
 
   <main>
@@ -111,6 +113,60 @@
       </div>
       <div id="resultado-prediccion"></div>
     </section>
+
+    <!-- VALIDAR -->
+    <section id="vista-validar" class="vista">
+      <div class="tarjeta">
+        <h2>Validación humana</h2>
+        <p class="ayuda">Ingresa a mano el valor real de cada predicción (no es obligatorio). Las predicciones validadas
+          se usan en el siguiente entrenamiento; las que no se validan, nunca.</p>
+        <div id="contadores-validar"></div>
+        <div class="titulo-fila">
+          <label class="check">Mostrar
+            <select id="filtro-validar" class="sel-corto">
+              <option value="pendiente">Pendientes</option>
+              <option value="validada">Validadas</option>
+              <option value="todas">Todas</option>
+            </select>
+          </label>
+          <button id="btn-actualizar-validar" class="btn secundario">Actualizar</button>
+        </div>
+        <div id="tabla-validar"></div>
+        <div class="paginacion">
+          <button id="pag-anterior-validar" class="btn secundario">Anterior</button>
+          <span id="pag-info-validar"></span>
+          <button id="pag-siguiente-validar" class="btn secundario">Siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section id="vista-historial" class="vista">
+      <div class="tarjeta">
+        <div class="titulo-fila">
+          <h2>Historial de la tabla predicciones</h2>
+          <div class="acciones">
+            <label class="check">Origen
+              <select id="filtro-origen" class="sel-corto">
+                <option value="">Todas las filas</option>
+                <option value="carga">Cargas</option>
+                <option value="prediccion">Predicciones</option>
+              </select>
+            </label>
+            <button id="btn-actualizar-historial" class="btn secundario">Actualizar</button>
+          </div>
+        </div>
+        <p class="ayuda">Las filas cargadas traen el resultado real y no tienen resultado de la IA; las predicciones traen el resultado
+          de la IA y el real queda vacío hasta que una persona lo valida. Haz clic en una fila para ver su curva de luz.</p>
+        <div id="tabla-historial"></div>
+        <div class="paginacion">
+          <button id="pag-anterior" class="btn secundario">Anterior</button>
+          <span id="pag-info"></span>
+          <button id="pag-siguiente" class="btn secundario">Siguiente</button>
+        </div>
+      </div>
+      <div id="detalle-historial"></div>
+    </section>
   </main>
 
   <div id="aviso" class="aviso" role="status"></div>
@@ -123,6 +179,8 @@
   <script src="js/entrenamiento.js"></script>
   <script src="js/metricas.js"></script>
   <script src="js/predecir.js"></script>
+  <script src="js/validar.js"></script>
+  <script src="js/historial.js"></script>
   <script src="js/inicio.js"></script>
 </body>
 </html>
